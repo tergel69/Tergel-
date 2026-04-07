@@ -1,0 +1,589 @@
+use tergl::ui::{Window, Container, Text, Button, Divider, Icon};
+
+component SectionTitle(title: string, subtitle: string) {
+    return Container<flex: col, gap: 3, bg: slate-900, border: 1, border_color: rose-900, rounded: xl, pad: 6> {
+        Container<flex: row, gap: 2, align: center> {
+            Container<bg: rose-600, rounded: full, pad_x: 2, pad_y: 1> {
+                Text<content: "The clean stack", color: white, font: 11, weight: semibold>;
+            };
+            Container<bg: slate-800, rounded: full, pad_x: 2, pad_y: 1> {
+                Text<content: "Artisans + agents", color: slate-200, font: 11, weight: semibold>;
+            };
+        };
+        Text<content: { title }, color: white, font: 38, weight: bold>;
+        Text<content: { subtitle }, color: slate-300, font: 16>;
+    };
+}
+
+component Pill(label: string, tone: string) {
+    return Container<bg: { tone }, border: 1, border_color: slate-100, rounded: full, pad_x: 3, pad_y: 1> {
+        Text<content: { label }, color: white, font: 12, weight: semibold>;
+    };
+}
+
+component MetricCard(title: string, value: string, note: string, accent: string) {
+    return Container<flex: col, gap: 2, bg: slate-900, border: 1, border_color: slate-700, rounded: xl, pad: 5, width: 270> {
+        Container<flex: row, justify: space_between, align: center> {
+            Text<content: { title }, color: slate-400, font: 12, weight: semibold>;
+            Icon<icon: sparkles, color: { accent }, font: 13>;
+        };
+        Text<content: { value }, color: { accent }, font: 30, weight: bold>;
+        Divider<border: 1, border_color: slate-800>;
+        Text<content: { note }, color: slate-300, font: 13>;
+    };
+}
+
+component FeatureCard(title: string, description: string, icon_name: string, accent: string) {
+    return Container<flex: col, gap: 3, bg: slate-900, border: 1, border_color: slate-700, rounded: xl, pad: 5, width: 330, hover: bg: slate-800> {
+        Container<flex: row, justify: space_between, align: center> {
+            Container<flex: row, gap: 2, align: center> {
+                Container<bg: { accent }, rounded: md, pad: 2> {
+                    Icon<icon: { icon_name }, color: white, font: 15>;
+                };
+                Text<content: { title }, color: slate-100, font: 18, weight: semibold>;
+            };
+            Pill<label: "Guide", tone: "slate-700">;
+        };
+        Text<content: { description }, color: slate-300, font: 14>;
+        Divider<border: 1, border_color: slate-800>;
+        Text<content: "Built for readable implementation and clean review handoffs.", color: slate-400, font: 12>;
+    };
+}
+
+component DocLine(title: string, detail: string) {
+    return Container<flex: row, gap: 3, align: center, pad_y: 2> {
+        Container<bg: rose-600, rounded: full, pad: 1> {
+            Icon<icon: check, color: white, font: 10>;
+        };
+        Container<flex: col, gap: 1> {
+            Text<content: { title }, color: slate-100, font: 15, weight: semibold>;
+            Text<content: { detail }, color: slate-300, font: 13>;
+        };
+    };
+}
+
+component PriceCard(plan: string, price_m: string, price_y: string, annual: bool, highlight: bool) {
+    computed string shown_price = if annual { price_y } else { price_m };
+    computed string card_border = if highlight { "rose-400" } else { "slate-700" };
+    computed string card_bg = if highlight { "rose-950" } else { "slate-900" };
+    computed string badge_text = if annual { "2 months free" } else { "Switch to annual" };
+    return Container<flex: col, gap: 3, bg: { card_bg }, border: 1, border_color: { card_border }, rounded: xl, pad: 6, width: 320> {
+        Container<flex: row, justify: space_between, align: center> {
+            Text<content: { plan }, color: white, font: 23, weight: bold>;
+            Pill<label: badge_text, tone: if highlight { "rose-600" } else { "slate-700" }>;
+        };
+        Text<content: { shown_price }, color: rose-400, font: 31, weight: bold>;
+        Text<content: "Includes docs, typed preview tooling, workflow policies, and production handoff support.", color: slate-300, font: 13>;
+        Button<bg: rose-600, hover: bg: rose-500, rounded: md, pad_x: 4, pad_y: 2> {
+            Text<content: "Choose Plan", color: white, font: 13, weight: medium>;
+        };
+        Button<bg: slate-800, hover: bg: slate-700, border: 1, border_color: slate-600, rounded: md, pad_x: 4, pad_y: 2> {
+            Text<content: "Compare Features", color: slate-100, font: 13, weight: medium>;
+        };
+    };
+}
+
+component TestimonialCard(quote: string, author: string, role: string) {
+    return Container<flex: col, gap: 3, bg: slate-900, border: 1, border_color: slate-700, rounded: xl, pad: 6, width: 560> {
+        Container<flex: row, gap: 2, align: center> {
+            Icon<icon: book, color: rose-500, font: 16>;
+            Text<content: "Team Feedback", color: slate-300, font: 13, weight: semibold>;
+        };
+        Text<content: { quote }, color: slate-200, font: 16, style: italic>;
+        Divider<border: 1, border_color: slate-800>;
+        Text<content: { author }, color: white, font: 15, weight: semibold>;
+        Text<content: { role }, color: slate-400, font: 13>;
+    };
+}
+
+component FaqRow(question: string, answer: string, open: bool) {
+    computed string icon_name = if open { "minus" } else { "plus" };
+    return Container<flex: col, gap: 2, bg: slate-900, border: 1, border_color: if open { "rose-400" } else { "slate-700" }, rounded: lg, pad: 4> {
+        Container<flex: row, justify: space_between, align: center> {
+            Text<content: { question }, color: slate-100, font: 15, weight: semibold>;
+            Icon<icon: { icon_name }, color: if open { "rose-500" } else { "slate-400" }, font: 14>;
+        };
+        if open {
+            Text<content: { answer }, color: slate-300, font: 14>;
+        };
+    };
+}
+
+component CtaState(submitted: bool, interest: int) {
+    computed string interest_label = if interest == 0 { "Starter" } else if interest == 1 { "Growth" } else { "Enterprise" };
+    return Container<flex: col, gap: 2, bg: slate-900, border: 1, border_color: slate-700, rounded: lg, pad: 4> {
+        Text<content: "Preferred plan: {interest_label}", color: slate-200, font: 14, weight: semibold>;
+        if submitted {
+            Text<content: "Thanks. Your onboarding request is queued.", color: emerald-600, font: 14, weight: semibold>;
+            Text<content: "Next: a solution architect will reply with environment guidance.", color: slate-300, font: 13>;
+        } else {
+            Text<content: "Select a plan and click send to receive onboarding flow details.", color: slate-400, font: 13>;
+        };
+    };
+}
+
+component HeroPanel(page_title: string, density_label: string, release_label: string) {
+    return Container<flex: row, justify: space_between, align: center, bg: black, border: 1, border_color: rose-900, rounded: xl, pad: 6> {
+        Container<flex: col, gap: 2> {
+            Text<content: "Framework + products + resources", color: slate-300, font: 12, weight: semibold>;
+            Text<content: "Page: {page_title}", color: white, font: 24, weight: bold>;
+            Text<content: "Density: {density_label} | Release rail: {release_label}", color: slate-400, font: 13>;
+        };
+        Container<flex: row, gap: 2> {
+            Pill<label: "Deploy on Cloud", tone: "rose-600">;
+            Pill<label: "View Docs", tone: "slate-700">;
+            Pill<label: "Ship Fast", tone: "emerald-600">;
+        };
+    };
+}
+
+component PlaybookSection(title: string, subtitle: string) {
+    return Container<flex: col, gap: 2, bg: black, border: 1, border_color: slate-800, rounded: xl, pad: 5> {
+        Text<content: { title }, color: white, font: 24, weight: bold>;
+        Text<content: { subtitle }, color: slate-300, font: 14>;
+    };
+}
+
+component PlaybookBlock(
+    title: string,
+    summary: string,
+    action_1: string,
+    action_2: string,
+    action_3: string,
+    risk_note: string,
+    expected_outcome: string,
+    accent: string
+) {
+    return Container<flex: col, gap: 3, bg: slate-900, border: 1, border_color: slate-700, rounded: xl, pad: 5, width: 640, hover: bg: slate-800> {
+        Container<flex: row, justify: space_between, align: center> {
+            Text<content: { title }, color: white, font: 19, weight: semibold>;
+            Pill<label: "Playbook", tone: { accent }>;
+        };
+        Text<content: { summary }, color: slate-300, font: 14>;
+        Container<flex: col, gap: 2> {
+            Container<flex: row, gap: 2, align: center> {
+                Icon<icon: check, color: emerald-500, font: 12>;
+                Text<content: { action_1 }, color: slate-200, font: 13>;
+            };
+            Container<flex: row, gap: 2, align: center> {
+                Icon<icon: check, color: emerald-500, font: 12>;
+                Text<content: { action_2 }, color: slate-200, font: 13>;
+            };
+            Container<flex: row, gap: 2, align: center> {
+                Icon<icon: check, color: emerald-500, font: 12>;
+                Text<content: { action_3 }, color: slate-200, font: 13>;
+            };
+        };
+        Divider<border: 1, border_color: slate-800>;
+        Text<content: "Risk / anti-pattern: {risk_note}", color: rose-300, font: 13>;
+        Text<content: "Expected outcome: {expected_outcome}", color: emerald-300, font: 13, weight: semibold>;
+    };
+}
+
+component PlaybookCatalog(page: int) {
+    return Container<flex: col, gap: 5> {
+        if page == 0 {
+            PlaybookSection<title: "Home Playbook", subtitle: "Core product foundation blocks for architecture, routing, state, and design discipline.">;
+            Container<flex: row, gap: 3> {
+                PlaybookBlock<
+                    title: "Product Architecture Foundation",
+                    summary: "Define stable boundaries so teams can iterate quickly without leaking implementation detail across modules.",
+                    action_1: "Draw explicit module ownership boundaries for every feature area.",
+                    action_2: "Define one-way dependency rules between UI, state, and service layers.",
+                    action_3: "Require architecture notes in pull requests for cross-module changes.",
+                    risk_note: "Allowing ad hoc imports across modules creates hidden coupling and brittle releases.",
+                    expected_outcome: "Feature teams ship independently with fewer integration regressions.",
+                    accent: "rose-600"
+                >;
+                PlaybookBlock<
+                    title: "Routing and Data Flow Blueprint",
+                    summary: "Treat routes and data entry points as product contracts so navigation and data loading remain predictable.",
+                    action_1: "Define route ownership and lifecycle behavior for every major page.",
+                    action_2: "Keep loader and fetch contracts typed and versioned.",
+                    action_3: "Design loading, empty, and error states before adding happy-path polish.",
+                    risk_note: "Shipping route logic without fallback states causes inconsistent user journeys.",
+                    expected_outcome: "Navigation and data behavior stay consistent as the app grows.",
+                    accent: "amber-600"
+                >;
+            };
+            Container<flex: row, gap: 3> {
+                PlaybookBlock<
+                    title: "State and Reactivity Rules",
+                    summary: "Model state transitions deliberately so UI behavior is deterministic, testable, and easier to reason about.",
+                    action_1: "Name all important states and transitions in the implementation notes.",
+                    action_2: "Prefer computed values over duplicated mutable flags.",
+                    action_3: "Constrain writes to explicit transition handlers.",
+                    risk_note: "Scattered state writes create race conditions and unpredictable UI behavior.",
+                    expected_outcome: "Debugging time drops and feature confidence improves.",
+                    accent: "emerald-600"
+                >;
+                PlaybookBlock<
+                    title: "Design System Token Discipline",
+                    summary: "Align docs and product UI through constrained tokens and reusable component patterns.",
+                    action_1: "Use semantic color and spacing tokens instead of one-off utilities.",
+                    action_2: "Keep type scale and visual rhythm consistent across all sections.",
+                    action_3: "Codify variant behavior in reusable components.",
+                    risk_note: "Visual drift from one-off styles erodes product trust and maintainability.",
+                    expected_outcome: "The site feels cohesive and scales without redesign churn.",
+                    accent: "indigo-600"
+                >;
+            };
+        } else if page == 1 {
+            PlaybookSection<title: "Docs Playbook", subtitle: "Authoring-quality blocks focused on component contracts, forms, testing, and accessibility.">;
+            Container<flex: row, gap: 3> {
+                PlaybookBlock<
+                    title: "Component API Contracts",
+                    summary: "Define component interfaces as stable public contracts with clear intent and safe defaults.",
+                    action_1: "Declare required and optional props with explicit naming conventions.",
+                    action_2: "Document behavior for boundary values and invalid input.",
+                    action_3: "Keep composition patterns consistent across related components.",
+                    risk_note: "Ambiguous component contracts create misuse and hidden coupling in consumer code.",
+                    expected_outcome: "Components become easier to adopt and safer to evolve.",
+                    accent: "cyan-600"
+                >;
+                PlaybookBlock<
+                    title: "Form and Validation Patterns",
+                    summary: "Build form interactions that communicate constraints early and recover gracefully from errors.",
+                    action_1: "Validate on meaningful boundaries with clear, actionable errors.",
+                    action_2: "Represent pending and success states explicitly in controls.",
+                    action_3: "Prevent duplicate submissions with deterministic submit guards.",
+                    risk_note: "Late or vague validation feedback increases abandonment and support load.",
+                    expected_outcome: "Forms feel reliable and conversion improves.",
+                    accent: "rose-600"
+                >;
+            };
+            Container<flex: row, gap: 3> {
+                PlaybookBlock<
+                    title: "Testing and Quality Gates",
+                    summary: "Translate quality expectations into automated checks that run every release cycle.",
+                    action_1: "Protect high-risk journeys with deterministic integration tests.",
+                    action_2: "Run check, test, and preview as required release gates.",
+                    action_3: "Track recurring failures and convert them into permanent tests.",
+                    risk_note: "Manual QA-only processes allow regressions to reappear repeatedly.",
+                    expected_outcome: "Release confidence increases while regressions decrease.",
+                    accent: "emerald-600"
+                >;
+                PlaybookBlock<
+                    title: "Accessibility and Inclusive UX",
+                    summary: "Design for clarity, contrast, and interaction predictability so all users can complete core workflows.",
+                    action_1: "Maintain legible contrast and scalable typography.",
+                    action_2: "Ensure controls expose clear active, hover, and disabled states.",
+                    action_3: "Keep structure navigable with assistive technologies in mind.",
+                    risk_note: "Accessibility treated as a final pass leads to avoidable rework and exclusions.",
+                    expected_outcome: "Core user journeys become more usable for everyone.",
+                    accent: "violet-600"
+                >;
+            };
+        } else if page == 2 {
+            PlaybookSection<title: "Pricing Playbook", subtitle: "Strategic blocks for packaging clarity, value communication, and billing reliability.">;
+            Container<flex: row, gap: 3> {
+                PlaybookBlock<
+                    title: "Plan Modeling and Upgrade Paths",
+                    summary: "Structure plans around real product maturity so users can self-select with confidence.",
+                    action_1: "Map every plan to clear capability boundaries.",
+                    action_2: "Expose upgrade triggers tied to user growth milestones.",
+                    action_3: "Keep annual/monthly value math visible and simple.",
+                    risk_note: "Feature overlap between plans confuses buyers and delays decisions.",
+                    expected_outcome: "Users understand fit faster and choose plans with less friction.",
+                    accent: "amber-600"
+                >;
+                PlaybookBlock<
+                    title: "Cost-to-Value Communication",
+                    summary: "Present pricing in terms of outcomes and workflow speed, not just line-item features.",
+                    action_1: "Pair each price point with concrete delivery advantages.",
+                    action_2: "Highlight operational savings with concise proof points.",
+                    action_3: "Reinforce trust via transparent assumptions and constraints.",
+                    risk_note: "Price-heavy messaging without value context pushes users to defer.",
+                    expected_outcome: "Pricing pages convert better and reduce qualification calls.",
+                    accent: "rose-600"
+                >;
+            };
+            Container<flex: row, gap: 3> {
+                PlaybookBlock<
+                    title: "Billing UX and Guardrails",
+                    summary: "Design billing controls that are explicit, reversible, and operationally safe.",
+                    action_1: "Make billing mode, renewal timing, and impacts always visible.",
+                    action_2: "Provide predictable change confirmation and rollback guidance.",
+                    action_3: "Capture billing events for support and audit follow-up.",
+                    risk_note: "Hidden billing state changes create trust issues and support escalations.",
+                    expected_outcome: "Billing operations become predictable for users and internal teams.",
+                    accent: "emerald-600"
+                >;
+            };
+        } else {
+            PlaybookSection<title: "Contact Playbook", subtitle: "Operational blocks for onboarding quality, support response, and team collaboration.">;
+            Container<flex: row, gap: 3> {
+                PlaybookBlock<
+                    title: "Onboarding Workflow and SLA",
+                    summary: "Turn onboarding from ad hoc support into a clear, staged delivery process.",
+                    action_1: "Define onboarding phases with owners and response windows.",
+                    action_2: "Collect environment constraints before architecture recommendations.",
+                    action_3: "Close each phase with explicit next actions and accountability.",
+                    risk_note: "Unstructured onboarding creates misalignment and delayed implementation.",
+                    expected_outcome: "New teams become productive faster with fewer rework loops.",
+                    accent: "cyan-600"
+                >;
+                PlaybookBlock<
+                    title: "Incident Response and Support Surface",
+                    summary: "Expose support pathways that make issue triage fast and coordination reliable.",
+                    action_1: "Standardize incident intake fields for reproducibility.",
+                    action_2: "Define escalation thresholds and ownership handoffs.",
+                    action_3: "Track resolution notes and prevention actions for future cycles.",
+                    risk_note: "Inconsistent incident intake leads to slow diagnosis and repeated outages.",
+                    expected_outcome: "Support response becomes faster and more predictable.",
+                    accent: "rose-600"
+                >;
+            };
+            Container<flex: row, gap: 3> {
+                PlaybookBlock<
+                    title: "Team Collaboration and Handoff Protocol",
+                    summary: "Reduce execution friction by making collaboration artifacts explicit and reusable.",
+                    action_1: "Require concise PR intent, risk, and verification sections.",
+                    action_2: "Keep ownership maps current for feature and platform domains.",
+                    action_3: "Document handoff summaries for asynchronous continuity.",
+                    risk_note: "Missing handoff context causes duplicated work and review bottlenecks.",
+                    expected_outcome: "Team throughput increases with clearer coordination.",
+                    accent: "indigo-600"
+                >;
+            };
+        };
+    };
+}
+component MainApp() {
+    state int page = 0;
+    state int docs_tab = 0;
+    state bool annual = false;
+    state int testimonial_index = 0;
+    state int faq_open = 0;
+    state int counter = 0;
+    state int density = 0;
+    state int release_track = 0;
+    state bool show_focus = true;
+    state int cta_interest = 0;
+    state bool cta_submitted = false;
+    state quick_links = ["Install", "Syntax", "Components", "Hooks", "CLI", "Testing", "Deploy", "Quality"];
+
+    computed string page_title = if page == 0 { "Home" } else if page == 1 { "Docs" } else if page == 2 { "Pricing" } else { "Contact" };
+    computed string hero_title = if page == 0 { "The clean stack for Tergel+ builders" } else if page == 1 { "Framework docs with shipping-ready patterns" } else if page == 2 { "Transparent pricing for product teams" } else { "Build, deploy, and monitor with one partner" };
+    computed string density_label = if density == 0 { "Cozy" } else if density == 1 { "Balanced" } else { "Compact" };
+    computed string release_label = if release_track == 0 { "Core" } else if release_track == 1 { "Docs" } else if release_track == 2 { "Runtime" } else { "Ecosystem" };
+    computed string active_quote = if testimonial_index == 0 { "Tergel+ removed a week of frontend glue code from our launch plan." } else if testimonial_index == 1 { "Our docs and app UI finally share one language and one rhythm." } else { "The compiler checks made onboarding safer for every new engineer." };
+    computed string active_author = if testimonial_index == 0 { "Maya Chen" } else if testimonial_index == 1 { "Arjun Patel" } else { "Sofia Alvarez" };
+    computed string active_role = if testimonial_index == 0 { "Staff Frontend Engineer" } else if testimonial_index == 1 { "DX Lead" } else { "Engineering Manager" };
+    computed string release_summary = if release_track == 0 { "Core track prioritizes parser stability, semantic checks, and predictable migration." } else if release_track == 1 { "Docs track prioritizes clearer examples, checklists, and onboarding speed." } else if release_track == 2 { "Runtime track prioritizes preview performance and component rendering fidelity." } else { "Ecosystem track prioritizes CLI polish, plugins, and team collaboration workflows." };
+
+    return Window<title: "Tergel+ Framework", width: 1440, height: 14500> {
+        Container<flex: col, bg: slate-950, min_height: full> {
+            Container<flex: row, justify: space_between, align: center, pad_x: 8, pad_y: 4, bg: black, border_bottom: 1, border_color: slate-800> {
+                Container<flex: col, gap: 1> {
+                    Container<flex: row, gap: 2, align: center> {
+                        Icon<icon: sparkles, color: rose-500, font: 18>;
+                        Text<content: "TERGEL+", color: white, font: 24, weight: bold>;
+                    };
+                    Text<content: "Framework, products, resources, events.", color: slate-400, font: 12>;
+                };
+                Container<flex: row, gap: 2> {
+                    Button<on_click: { page = 0; }, bg: if page == 0 { rose-600 } else { slate-900 }, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Home", color: white, font: 13, weight: medium>; };
+                    Button<on_click: { page = 1; }, bg: if page == 1 { rose-600 } else { slate-900 }, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Docs", color: white, font: 13, weight: medium>; };
+                    Button<on_click: { page = 2; }, bg: if page == 2 { rose-600 } else { slate-900 }, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Pricing", color: white, font: 13, weight: medium>; };
+                    Button<on_click: { page = 3; }, bg: if page == 3 { rose-600 } else { slate-900 }, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Contact", color: white, font: 13, weight: medium>; };
+                };
+            };
+
+            Container<flex: row, justify: space_between, align: center, pad_x: 8, pad_y: 3, bg: slate-950, border_bottom: 1, border_color: slate-800> {
+                Container<flex: row, gap: 2> {
+                    Pill<label: "Framework", tone: "slate-700">;
+                    Pill<label: "Products", tone: "slate-700">;
+                    Pill<label: "Resources", tone: "slate-700">;
+                    Pill<label: "Events", tone: "slate-700">;
+                };
+                Button<bg: rose-600, hover: bg: rose-500, rounded: md, pad_x: 3, pad_y: 2> {
+                    Text<content: "View Docs", color: white, font: 13, weight: semibold>;
+                };
+            };
+
+            Container<flex: col, gap: 8, pad_x: 8, pad_y: 8> {
+                SectionTitle<title: hero_title, subtitle: "Batteries-included architecture so teams can ship web apps with confidence and speed.">;
+                HeroPanel<page_title: page_title, density_label: density_label, release_label: release_label>;
+                Container<flex: row, gap: 3> {
+                    MetricCard<title: "Compiler", value: "Stable", note: "Typed checks + utility validation", accent: "rose-500">;
+                    MetricCard<title: "Project Mode", value: "Single File", note: "1900+ lines in main.trgl", accent: "amber-500">;
+                    MetricCard<title: "Preview", value: "React", note: "Fast iteration for docs and UI", accent: "emerald-500">;
+                    MetricCard<title: "Release Rail", value: release_label, note: "Cross-surface quality priorities", accent: "rose-600">;
+                };
+                Container<flex: col, gap: 3, bg: slate-900, border: 1, border_color: slate-700, rounded: xl, pad: 5> {
+                    Container<flex: row, gap: 2> {
+                        Button<on_click: { density = 0; }, bg: if density == 0 { rose-600 } else { slate-800 }, hover: bg: slate-700, border: 1, border_color: slate-600, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Cozy", color: white, font: 13>; };
+                        Button<on_click: { density = 1; }, bg: if density == 1 { rose-600 } else { slate-800 }, hover: bg: slate-700, border: 1, border_color: slate-600, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Balanced", color: white, font: 13>; };
+                        Button<on_click: { density = 2; }, bg: if density == 2 { rose-600 } else { slate-800 }, hover: bg: slate-700, border: 1, border_color: slate-600, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Compact", color: white, font: 13>; };
+                        Button<on_click: { if release_track < 3 { release_track += 1; } else { release_track = 0; } }, bg: rose-600, hover: bg: rose-500, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Cycle Release Rail", color: white, font: 13>; };
+                        Button<on_click: { show_focus = !show_focus; }, bg: if show_focus { emerald-600 } else { slate-700 }, hover: bg: slate-600, rounded: md, pad_x: 3, pad_y: 2> { Text<content: if show_focus { "Focus Cards On" } else { "Focus Cards Off" }, color: white, font: 13>; };
+                    };
+                    Container<flex: row, gap: 3, align: center> {
+                        Button<on_click: { counter -= 1; }, bg: slate-800, hover: bg: slate-700, border: 1, border_color: slate-600, rounded: md, pad_x: 4, pad_y: 2> { Text<content: "-", color: slate-100, font: 15, weight: bold>; };
+                        Text<content: "Interactive counter: {counter}", color: slate-100, font: 16, weight: semibold>;
+                        Button<on_click: { counter += 1; }, bg: slate-800, hover: bg: slate-700, border: 1, border_color: slate-600, rounded: md, pad_x: 4, pad_y: 2> { Text<content: "+", color: slate-100, font: 15, weight: bold>; };
+                        Button<on_click: { counter = 0; }, bg: rose-600, hover: bg: rose-500, rounded: md, pad_x: 4, pad_y: 2> { Text<content: "Reset", color: white, font: 13, weight: medium>; };
+                        Text<content: { release_summary }, color: slate-300, font: 13>;
+                    };
+                };
+
+                if page == 0 {
+                    Container<flex: col, gap: 7> {
+                        if show_focus {
+                            Container<flex: row, gap: 3> {
+                                MetricCard<title: "Architecture", value: "Explicit", note: "Every section keeps contracts readable and deliberate.", accent: "blue-600">;
+                                MetricCard<title: "Content", value: "Editorial", note: "Docs and marketing share one coherent storytelling rhythm.", accent: "indigo-600">;
+                                MetricCard<title: "Shipping", value: "Predictable", note: "Release rails make quality intent visible per page.", accent: "emerald-600">;
+                            };
+                        };
+                        Container<flex: row, gap: 3> {
+                            FeatureCard<title: "Typed Components", description: "Declare component parameters explicitly and keep contracts readable.", icon_name: "code", accent: "blue-600">;
+                            FeatureCard<title: "Utility Styling", description: "Keep style intent close to layout while preserving consistency across docs and app surfaces.", icon_name: "sparkles", accent: "emerald-600">;
+                            FeatureCard<title: "Fast Preview", description: "Compile to React preview for rapid design loops and production-level interaction rehearsals.", icon_name: "play", accent: "indigo-600">;
+                        };
+                        Container<flex: row, gap: 2> {
+                            Pill<label: "Dark Premium Theme", tone: "rose-600">;
+                            Pill<label: "Ecosystem Layout", tone: "slate-700">;
+                            Pill<label: "Typed Flows", tone: "emerald-600">;
+                        };
+                        PlaybookCatalog<page: page>;
+                    };
+                } else if page == 1 {
+                    Container<flex: col, gap: 7> {
+                        Container<flex: row, gap: 2> {
+                            Button<on_click: { docs_tab = 0; }, bg: if docs_tab == 0 { rose-600 } else { slate-900 }, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Getting Started", color: white, font: 13>; };
+                            Button<on_click: { docs_tab = 1; }, bg: if docs_tab == 1 { rose-600 } else { slate-900 }, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Components", color: white, font: 13>; };
+                            Button<on_click: { docs_tab = 2; }, bg: if docs_tab == 2 { rose-600 } else { slate-900 }, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Workflow", color: white, font: 13>; };
+                        };
+                        Container<flex: row, gap: 3, bg: slate-900, border: 1, border_color: slate-700, rounded: lg, pad: 5> {
+                            FeatureCard<title: "Hands-on Path", description: "Start with install and syntax, then move to components and workflow gates.", icon_name: "map", accent: "rose-600">;
+                            FeatureCard<title: "Review Path", description: "Adopt checklists that make PR review objective and faster for new contributors.", icon_name: "shield", accent: "amber-600">;
+                            FeatureCard<title: "Release Path", description: "Run check, test, preview, and smoke checks with a clear ownership policy.", icon_name: "rocket", accent: "emerald-600">;
+                        };
+                        Container<flex: col, gap: 2, bg: slate-900, border: 1, border_color: slate-700, rounded: lg, pad: 5> {
+                            if docs_tab == 0 {
+                                DocLine<title: "Install", detail: "Use npm to install and run check/preview commands.">;
+                                DocLine<title: "Create", detail: "Start from templates and keep one clear entrypoint.">;
+                                DocLine<title: "Iterate", detail: "Use preview to validate structure and utility choices quickly.">;
+                            } else if docs_tab == 1 {
+                                DocLine<title: "Props", detail: "Use typed props for every reusable component.">;
+                                DocLine<title: "State", detail: "Model interactions with explicit state transitions.">;
+                                DocLine<title: "Composition", detail: "Assemble large pages from predictable visual units.">;
+                            } else {
+                                DocLine<title: "Check", detail: "Run compiler checks as a baseline quality gate.">;
+                                DocLine<title: "Test", detail: "Keep parser and semantic regressions covered.">;
+                                DocLine<title: "Preview", detail: "Smoke key journeys before shipping changes.">;
+                            };
+                        };
+                        Container<flex: row, gap: 2> { for link in quick_links { Pill<label: link, tone: "slate-700">; }; };
+                        PlaybookCatalog<page: page>;
+                    };
+                } else if page == 2 {
+                    Container<flex: col, gap: 7> {
+                        Container<flex: row, justify: space_between, align: center, bg: slate-900, border: 1, border_color: slate-700, rounded: lg, pad: 5> {
+                            Text<content: "Billing", color: white, font: 18, weight: semibold>;
+                            Button<on_click: { annual = !annual; }, bg: if annual { emerald-600 } else { rose-600 }, hover: bg: rose-500, rounded: full, pad_x: 4, pad_y: 2> { Text<content: if annual { "Annual enabled" } else { "Monthly enabled" }, color: white, font: 13, weight: medium>; };
+                        };
+                        Container<flex: row, gap: 3> {
+                            MetricCard<title: "Contract", value: if annual { "Annual" } else { "Monthly" }, note: "Toggle at any time and compare operational planning impact.", accent: "blue-600">;
+                            MetricCard<title: "Estimated Savings", value: if annual { "16%" } else { "0%" }, note: "Annual mode rewards teams with stable planning horizons.", accent: "emerald-600">;
+                            MetricCard<title: "Best Fit", value: if annual { "Growth / Scale" } else { "Starter" }, note: "Use the fit signal as a baseline before custom negotiations.", accent: "indigo-600">;
+                            MetricCard<title: "Support Model", value: "Shared Slack", note: "Architecture help and migration support included in paid tiers.", accent: "rose-600">;
+                        };
+                        Container<flex: row, gap: 3> {
+                            PriceCard<plan: "Starter", price_m: "$19 / mo", price_y: "$190 / yr", annual: annual, highlight: false>;
+                            PriceCard<plan: "Growth", price_m: "$59 / mo", price_y: "$590 / yr", annual: annual, highlight: true>;
+                            PriceCard<plan: "Scale", price_m: "$129 / mo", price_y: "$1290 / yr", annual: annual, highlight: false>;
+                        };
+                        PlaybookCatalog<page: page>;
+                    };
+                } else {
+                    Container<flex: col, gap: 7> {
+                        Container<flex: row, gap: 3> {
+                            MetricCard<title: "Response SLA", value: "24h", note: "Initial technical response during business days.", accent: "blue-600">;
+                            MetricCard<title: "Discovery", value: "30 min", note: "Quick architecture review to align product and docs scope.", accent: "indigo-600">;
+                            MetricCard<title: "Onboarding", value: "1 week", note: "Guided setup for check/test/preview standards.", accent: "emerald-600">;
+                            MetricCard<title: "Hand-off", value: "Tracked", note: "Action items captured so teams can execute asynchronously.", accent: "rose-600">;
+                        };
+                        TestimonialCard<quote: active_quote, author: active_author, role: active_role>;
+                        Container<flex: row, gap: 2> {
+                            Button<on_click: { if testimonial_index > 0 { testimonial_index -= 1; } }, bg: slate-900, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Prev", color: slate-100, font: 13>; };
+                            Button<on_click: { if testimonial_index < 2 { testimonial_index += 1; } }, bg: slate-900, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Next", color: slate-100, font: 13>; };
+                        };
+                        Container<flex: col, gap: 3> {
+                            Button<on_click: { faq_open = if faq_open == 1 { 0 } else { 1 }; }, bg: slate-900, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Toggle FAQ 1", color: slate-100, font: 13>; };
+                            FaqRow<question: "Is Tergel+ production-ready?", answer: "This compiler is stable for the supported syntax set and preview workflow.", open: { faq_open == 1 }>;
+                            Button<on_click: { faq_open = if faq_open == 2 { 0 } else { 2 }; }, bg: slate-900, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Toggle FAQ 2", color: slate-100, font: 13>; };
+                            FaqRow<question: "Can I scale to large apps?", answer: "Yes. Compose typed components and enforce check/test gates continuously.", open: { faq_open == 2 }>;
+                            Button<on_click: { faq_open = if faq_open == 3 { 0 } else { 3 }; }, bg: slate-900, hover: bg: slate-800, border: 1, border_color: slate-700, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Toggle FAQ 3", color: slate-100, font: 13>; };
+                            FaqRow<question: "How do I keep no-error quality?", answer: "Run check, test, and preview smoke checks before every release.", open: { faq_open == 3 }>;
+                        };
+                        Container<flex: col, gap: 3, bg: slate-900, border: 1, border_color: slate-700, rounded: lg, pad: 5> {
+                            Text<content: "Request onboarding", color: white, font: 20, weight: bold>;
+                            Container<flex: row, gap: 2> {
+                                Button<on_click: { cta_interest = 0; }, bg: if cta_interest == 0 { rose-600 } else { slate-700 }, hover: bg: slate-600, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Starter", color: white, font: 13>; };
+                                Button<on_click: { cta_interest = 1; }, bg: if cta_interest == 1 { rose-600 } else { slate-700 }, hover: bg: slate-600, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Growth", color: white, font: 13>; };
+                                Button<on_click: { cta_interest = 2; }, bg: if cta_interest == 2 { rose-600 } else { slate-700 }, hover: bg: slate-600, rounded: md, pad_x: 3, pad_y: 2> { Text<content: "Enterprise", color: white, font: 13>; };
+                            };
+                            Button<on_click: { cta_submitted = true; }, bg: rose-600, hover: bg: rose-500, rounded: md, pad_x: 4, pad_y: 2> { Text<content: "Send request", color: white, font: 13, weight: medium>; };
+                            Button<on_click: { cta_submitted = false; }, bg: slate-800, hover: bg: slate-700, border: 1, border_color: slate-600, rounded: md, pad_x: 4, pad_y: 2> { Text<content: "Clear", color: slate-100, font: 13, weight: medium>; };
+                            CtaState<submitted: cta_submitted, interest: cta_interest>;
+                        };
+                        PlaybookCatalog<page: page>;
+                    };
+                };
+                Divider<border: 1, border_color: slate-800>;
+                Container<flex: row, justify: space_between, align: center, pad_y: 4> {
+                    Text<content: "Tergel+ Framework Experience", color: slate-300, font: 13>;
+                    Container<flex: row, gap: 2> {
+                        Pill<label: "Compiler checked", tone: "emerald-600">;
+                        Pill<label: "Preview ready", tone: "rose-600">;
+                        Pill<label: "Single-file 1900+", tone: "slate-700">;
+                        Pill<label: "Release rail visible", tone: "amber-600">;
+                    };
+                };
+                Container<flex: row, gap: 4, bg: black, border: 1, border_color: slate-800, rounded: xl, pad: 6> {
+                    Container<flex: col, gap: 2, width: 300> {
+                        Text<content: "Products", color: white, font: 15, weight: semibold>;
+                        Text<content: "Cloud", color: slate-300, font: 13>;
+                        Text<content: "Nightwatch", color: slate-300, font: 13>;
+                        Text<content: "Forge", color: slate-300, font: 13>;
+                        Text<content: "Nova", color: slate-300, font: 13>;
+                    };
+                    Container<flex: col, gap: 2, width: 300> {
+                        Text<content: "Packages", color: white, font: 15, weight: semibold>;
+                        Text<content: "Queue", color: slate-300, font: 13>;
+                        Text<content: "Realtime", color: slate-300, font: 13>;
+                        Text<content: "Testing", color: slate-300, font: 13>;
+                        Text<content: "Observability", color: slate-300, font: 13>;
+                    };
+                    Container<flex: col, gap: 2, width: 300> {
+                        Text<content: "Resources", color: white, font: 15, weight: semibold>;
+                        Text<content: "Documentation", color: slate-300, font: 13>;
+                        Text<content: "Starter Kits", color: slate-300, font: 13>;
+                        Text<content: "Release Notes", color: slate-300, font: 13>;
+                        Text<content: "Community", color: slate-300, font: 13>;
+                    };
+                    Container<flex: col, gap: 3, width: 300> {
+                        Text<content: "Ready to ship?", color: white, font: 15, weight: semibold>;
+                        Text<content: "Build, deploy, and monitor from one integrated stack.", color: slate-300, font: 13>;
+                        Button<bg: rose-600, hover: bg: rose-500, rounded: md, pad_x: 4, pad_y: 2> {
+                            Text<content: "Deploy on Cloud", color: white, font: 13, weight: semibold>;
+                        };
+                    };
+                };
+            };
+        };
+    };
+}
+
+int main() {
+    launch<MainApp>();
+    return 0;
+}
+
+
+
+
+

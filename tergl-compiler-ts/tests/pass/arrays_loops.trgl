@@ -1,0 +1,23 @@
+component LangFeatures() {
+    state data = [1, 2, 3, 4];
+
+    computed int total = {
+        let mut sum = 0;
+        for n in data {
+            sum += n;
+        };
+        sum
+    };
+
+    computed int bounded = {
+        let mut i = 0;
+        let mut acc = 0;
+        while i < 3 {
+            acc += i;
+            i += 1;
+        };
+        acc
+    };
+
+    return Text<content: "{total}-{bounded}">;
+}

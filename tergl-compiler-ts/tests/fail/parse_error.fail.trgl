@@ -1,0 +1,2 @@
+component Broken() {
+    return Text<content: "broken">;

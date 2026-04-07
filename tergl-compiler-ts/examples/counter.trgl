@@ -1,0 +1,60 @@
+use tergl::ui::{Window, Container, Text, Button, Divider};
+
+component Badge(value: int) {
+    return Text<
+        content: "{value}",
+        bg: if value > 10 { red-500 } else if value > 5 { yellow-500 } else { green-500 },
+        color: white,
+        font: 12,
+        weight: bold,
+        pad_x: 2,
+        pad_y: 1,
+        rounded: full
+    >;
+}
+
+component CounterApp() {
+    state int count = 0;
+
+    computed string status = if count == 0 {
+        "Not started"
+    } else if count < 10 {
+        "In progress"
+    } else {
+        "Target reached!"
+    };
+
+    computed bool is_critical = count >= 10;
+
+    return Window<title: "Counter - Tergel+", width: 480, height: 640> {
+        Container<flex: col, align: center, justify: center, gap: 4, pad: 8, bg: if is_critical { gray-900 } else { slate-900 }> {
+            Text<content: "{status}", color: if is_critical { red-400 } else { slate-400 }, font: 14, style: italic>;
+
+            Container<flex: row, align: center, gap: 3, pad: 6, bg: slate-800, rounded: xl, border: 1, border_color: if is_critical { red-600 } else { slate-700 }> {
+                Text<content: "{count}", color: if is_critical { red-400 } else { white }, font: 64, weight: bold>;
+                Badge<value: count>;
+            };
+
+            Container<flex: row, gap: 3, justify: center> {
+                Button<on_click: { if count > 0 { count -= 1; } }, bg: slate-700, hover: bg: slate-600, pad_x: 5, pad_y: 2, rounded: lg> {
+                    Text<content: "-", color: white, font: 20>;
+                };
+
+                Button<on_click: { count = 0; }, bg: slate-700, hover: bg: slate-600, pad_x: 5, pad_y: 2, rounded: lg> {
+                    Text<content: "Reset", color: slate-300, font: 14>;
+                };
+
+                Button<on_click: { count += 1; }, bg: blue-600, hover: bg: blue-500, pad_x: 5, pad_y: 2, rounded: lg> {
+                    Text<content: "+", color: white, font: 20>;
+                };
+            };
+
+            Text<content: "Built with Tergel+", color: slate-600, font: 11>;
+        };
+    };
+}
+
+int main() {
+    launch<CounterApp>();
+    return 0;
+}

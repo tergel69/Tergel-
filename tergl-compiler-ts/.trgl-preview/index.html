@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tergel+ Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      *{margin:0;padding:0;box-sizing:border-box}
+      body{min-height:100vh;background:#000;color:#e2e8f0;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;display:flex;justify-content:center}
+      #root{min-height:100vh;width:100%}
+      a{text-decoration:none}
+      button{cursor:pointer;border:none;background:none;font-family:inherit}
+      @keyframes trgl-fade-in{from{opacity:0}to{opacity:1}}
+      @keyframes trgl-fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes trgl-zoom-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+      @keyframes trgl-slide-left{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+      @keyframes trgl-slide-right{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:translateX(0)}}
+      @keyframes trgl-pulse{0%{transform:scale(1)}50%{transform:scale(1.03)}100%{transform:scale(1)}}
+      @keyframes trgl-fade-down{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes trgl-scale-up{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+      @keyframes trgl-bounce-in{0%{opacity:0;transform:scale(.3)}50%{transform:scale(1.05)}70%{transform:scale(.95)}100%{opacity:1;transform:scale(1)}}
+      @keyframes trgl-flip-in{from{opacity:0;transform:perspective(400px) rotateY(90deg)}to{opacity:1;transform:perspective(400px) rotateY(0)}}
+      @keyframes trgl-slide-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes trgl-glow{0%{box-shadow:0 0 5px rgba(244,63,94,.3)}50%{box-shadow:0 0 20px rgba(244,63,94,.6)}100%{box-shadow:0 0 5px rgba(244,63,94,.3)}}
+      @keyframes trgl-shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+      @keyframes trgl-float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel" data-presets="react">
+var MK={fade_in:'trgl-fade-in',fade_up:'trgl-fade-up',fade_down:'trgl-fade-down',zoom_in:'trgl-zoom-in',scale_up:'trgl-scale-up',bounce_in:'trgl-bounce-in',flip_in:'trgl-flip-in',slide_left:'trgl-slide-left',slide_right:'trgl-slide-right',slide_up:'trgl-slide-up',pulse:'trgl-pulse',glow:'trgl-glow',shimmer:'trgl-shimmer',float:'trgl-float'};
+function mk(n){return MK[n]||'trgl-fade-in'}
+function ms(dur,delay){return{animationName:mk(dur.name),animationDuration:(Number(dur.ms)||600)+'ms',animationTimingFunction:'cubic-bezier(.16,1,.3,1)',animationFillMode:'both',animationDelay:(Number(dur.d)||0)+'ms'}}
+var IG={mail:'\u2709',github:'\u2318',twitter:'\uD835�',globe:'\uD83C\uDF10',phone:'\uD83D\uDCDE',map:'\uD83D\uDCCD',arrow_right:'\u2192',arrow_left:'\u2190',arrow_up:'\u2191',arrow_down:'\u2193',sparkles:'\u2726',home:'\u2302',contact:'\u2706',code:'<\/>',image:'\uD83D\uDBC0',star:'\u2605',heart:'\u2665',check:'\u2713',x:'\u2715',plus:'+',minus:'\u2212',search:'\uD83D\uDD0D',settings:'\u2699',user:'\uD83D\uDC64',users:'\uD83D\uDC65',calendar:'\uD83D\uDCC5',clock:'\uD83D\uDD50',shield:'\uD83D\uDEE1',zap:'\u26A1',rocket:'\uD83D\uDE80',Layers:'\u25A4',chevron_right:'\u203A',chevron_left:'\u2039',external_link:'\u2197',play:'\u25B6',pause:'\u23F8',menu:'\u2630',info:'\u2139',alert:'\u26A0',lock:'\uD83D\uDD12',unlock:'\uD83D\uDD13',eye:'\uD83D\uDC41',download:'\u2B07',upload:'\u2B06',cloud:'\u2601',database:'\uD83D\uDDC4',terminal:'\u2328',package:'\uD83D\uDCE6',book:'\uD83D\uCD56',lightbulb:'\uD83D\uDCA1',megaphone:'\uD83D\uDCE2',trophy:'\uD83C\uDFC6',target:'\uD83C\uDFAF',link:'\uD83D\uDD17',copy:'\uD83D\uDCDB',edit:'\u270E',trash:'\uD83D\uDDD1',folder:'\uD83D\uDCC1',file:'\uD83D\uDCC4',chat:'\uD83D\uDCAC',send:'\u27A4',bell:'\uD83D\uDD14',flag:'\uD83D\uDEA9',gift:'\uD83C\uDF81',music:'\u266B',camera:'\uD83D\uDCF7',video:'\uD83C\uDFA5',mic:'\uD83C\uDF99',wifi:'\uD83D\uDCF6',battery:'\uD83D\uDD0B',sun:'\u2600',moon:'\u263E'};
+function ig(n){return IG[n]||'\u2022'}
+
+function SectionTitle(props){
+var {title,subtitle}=props;
+return <div className={["flex flex-col gap-3 bg-slate-900 border border-1 border-rose-900 rounded-xl p-6"].filter(Boolean).join(' ')}><div className={["flex flex-row gap-2 items-center"].filter(Boolean).join(' ')}><div className={["bg-rose-600 rounded-full px-2 py-1"].filter(Boolean).join(' ')}><p className={["text-white text-[11px] font-semibold"].filter(Boolean).join(' ')}>{"The clean stack"}</p></div><div className={["bg-slate-800 rounded-full px-2 py-1"].filter(Boolean).join(' ')}><p className={["text-slate-200 text-[11px] font-semibold"].filter(Boolean).join(' ')}>{"Artisans + agents"}</p></div></div><p className={["text-white text-[38px] font-bold"].filter(Boolean).join(' ')}>{(()=>{
+return title;
+})()}</p><p className={["text-slate-300 text-[16px]"].filter(Boolean).join(' ')}>{(()=>{
+return subtitle;
+})()}</p></div>
+}
+
+function Pill(props){
+var {label,tone}=props;
+return <div className={["border border-1 border-slate-100 rounded-full px-3 py-1",(("tone")?`bg-${"tone"}`:'')].filter(Boolean).join(' ')}><p className={["text-white text-[12px] font-semibold"].filter(Boolean).join(' ')}>{(()=>{
+return label;
+})()}</p></div>
+}
+
+function MetricCard(props){
+var {title,value,note,accent}=props;
+return <div className={["flex flex-col gap-2 bg-slate-900 border border-1 border-slate-700 rounded-xl p-5 w-[270px]"].filter(Boolean).join(' ')}><div className={["flex flex-row justify-between items-center"].filter(Boolean).join(' ')}><p className={["text-slate-400 text-[12px] font-semibold"].filter(Boolean).join(' ')}>{(()=>{
+return title;
+})()}</p><span className={["text-[13px]",(("accent")?`text-${"accent"}`:'')].filter(Boolean).join(' ')}>{ig("sparkles")}</span></div><p className={["text-[30px] font-bold",(("accent")?`text-${"accent"}`:'')].filter(Boolean).join(' ')}>{(()=>{
+return value;
+})()}</p><hr className={["border border-1 border-slate-800"].filter(Boolean).join(' ')}></hr><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{(()=>{
+return note;
+})()}</p></div>
+}
+
+function FeatureCard(props){
+var {title,description,icon_name,accent}=props;
+return <div className={["flex flex-col gap-3 bg-slate-900 border border-1 border-slate-700 rounded-xl p-5 w-[330px] hover:bg-slate-800"].filter(Boolean).join(' ')}><div className={["flex flex-row justify-between items-center"].filter(Boolean).join(' ')}><div className={["flex flex-row gap-2 items-center"].filter(Boolean).join(' ')}><div className={["rounded-md p-2",(("accent")?`bg-${"accent"}`:'')].filter(Boolean).join(' ')}><span className={["text-white text-[15px]"].filter(Boolean).join(' ')}>{ig((()=>{
+return icon_name;
+})())}</span></div><p className={["text-slate-100 text-[18px] font-semibold"].filter(Boolean).join(' ')}>{(()=>{
+return title;
+})()}</p></div><Pill label={"Guide"} tone={"slate-700"}></Pill></div><p className={["text-slate-300 text-[14px]"].filter(Boolean).join(' ')}>{(()=>{
+return description;
+})()}</p><hr className={["border border-1 border-slate-800"].filter(Boolean).join(' ')}></hr><p className={["text-slate-400 text-[12px]"].filter(Boolean).join(' ')}>{"Built for readable implementation and clean review handoffs."}</p></div>
+}
+
+function DocLine(props){
+var {title,detail}=props;
+return <div className={["flex flex-row gap-3 items-center py-2"].filter(Boolean).join(' ')}><div className={["bg-rose-600 rounded-full p-1"].filter(Boolean).join(' ')}><span className={["text-white text-[10px]"].filter(Boolean).join(' ')}>{ig("check")}</span></div><div className={["flex flex-col gap-1"].filter(Boolean).join(' ')}><p className={["text-slate-100 text-[15px] font-semibold"].filter(Boolean).join(' ')}>{(()=>{
+return title;
+})()}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{(()=>{
+return detail;
+})()}</p></div></div>
+}
+
+function PriceCard(props){
+var {plan,price_m,price_y,annual,highlight}=props;
+var shown_price=(annual?(()=>{
+return price_y;
+})():(()=>{
+return price_m;
+})());
+var card_border=(highlight?(()=>{
+return "rose-400";
+})():(()=>{
+return "slate-700";
+})());
+var card_bg=(highlight?(()=>{
+return "rose-950";
+})():(()=>{
+return "slate-900";
+})());
+var badge_text=(annual?(()=>{
+return "2 months free";
+})():(()=>{
+return "Switch to annual";
+})());
+return <div className={["flex flex-col gap-3 border border-1 rounded-xl p-6 w-[320px]",(("card_bg")?`bg-${"card_bg"}`:''),(("card_border")?`border-${"card_border"}`:'')].filter(Boolean).join(' ')}><div className={["flex flex-row justify-between items-center"].filter(Boolean).join(' ')}><p className={["text-white text-[23px] font-bold"].filter(Boolean).join(' ')}>{(()=>{
+return plan;
+})()}</p><Pill label={badge_text} tone={(highlight?(()=>{
+return "rose-600";
+})():(()=>{
+return "slate-700";
+})())}></Pill></div><p className={["text-rose-400 text-[31px] font-bold"].filter(Boolean).join(' ')}>{(()=>{
+return shown_price;
+})()}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Includes docs, typed preview tooling, workflow policies, and production handoff support."}</p><button className={["bg-rose-600 hover:bg-rose-500 rounded-md px-4 py-2"].filter(Boolean).join(' ')}><p className={["text-white text-[13px] font-medium"].filter(Boolean).join(' ')}>{"Choose Plan"}</p></button><button className={["bg-slate-800 hover:bg-slate-700 border border-1 border-slate-600 rounded-md px-4 py-2"].filter(Boolean).join(' ')}><p className={["text-slate-100 text-[13px] font-medium"].filter(Boolean).join(' ')}>{"Compare Features"}</p></button></div>
+}
+
+function TestimonialCard(props){
+var {quote,author,role}=props;
+return <div className={["flex flex-col gap-3 bg-slate-900 border border-1 border-slate-700 rounded-xl p-6 w-[560px]"].filter(Boolean).join(' ')}><div className={["flex flex-row gap-2 items-center"].filter(Boolean).join(' ')}><span className={["text-rose-500 text-[16px]"].filter(Boolean).join(' ')}>{ig("book")}</span><p className={["text-slate-300 text-[13px] font-semibold"].filter(Boolean).join(' ')}>{"Team Feedback"}</p></div><p className={["text-slate-200 text-[16px] italic"].filter(Boolean).join(' ')}>{(()=>{
+return quote;
+})()}</p><hr className={["border border-1 border-slate-800"].filter(Boolean).join(' ')}></hr><p className={["text-white text-[15px] font-semibold"].filter(Boolean).join(' ')}>{(()=>{
+return author;
+})()}</p><p className={["text-slate-400 text-[13px]"].filter(Boolean).join(' ')}>{(()=>{
+return role;
+})()}</p></div>
+}
+
+function FaqRow(props){
+var {question,answer,open}=props;
+var icon_name=(open?(()=>{
+return "minus";
+})():(()=>{
+return "plus";
+})());
+return <div className={["flex flex-col gap-2 bg-slate-900 border border-1 rounded-lg p-4",(((open?"rose-400":"slate-700"))?`border-${(open?"rose-400":"slate-700")}`:'')].filter(Boolean).join(' ')}><div className={["flex flex-row justify-between items-center"].filter(Boolean).join(' ')}><p className={["text-slate-100 text-[15px] font-semibold"].filter(Boolean).join(' ')}>{(()=>{
+return question;
+})()}</p><span className={["text-[14px]",(((open?"rose-500":"slate-400"))?`text-${(open?"rose-500":"slate-400")}`:'')].filter(Boolean).join(' ')}>{ig((()=>{
+return icon_name;
+})())}</span></div>{(open?(()=>{
+return <p className={["text-slate-300 text-[14px]"].filter(Boolean).join(' ')}>{(()=>{
+return answer;
+})()}</p>;
+})():null)}</div>
+}
+
+function CtaState(props){
+var {submitted,interest}=props;
+var interest_label=((interest===0)?(()=>{
+return "Starter";
+})():((interest===1)?(()=>{
+return "Growth";
+})():(()=>{
+return "Enterprise";
+})()));
+return <div className={["flex flex-col gap-2 bg-slate-900 border border-1 border-slate-700 rounded-lg p-4"].filter(Boolean).join(' ')}><p className={["text-slate-200 text-[14px] font-semibold"].filter(Boolean).join(' ')}>{`Preferred plan: ${interest_label}`}</p>{(submitted?(()=>{
+return <React.Fragment><p className={["text-emerald-600 text-[14px] font-semibold"].filter(Boolean).join(' ')}>{"Thanks. Your onboarding request is queued."}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Next: a solution architect will reply with environment guidance."}</p></React.Fragment>;
+})():(()=>{
+return <p className={["text-slate-400 text-[13px]"].filter(Boolean).join(' ')}>{"Select a plan and click send to receive onboarding flow details."}</p>;
+})())}</div>
+}
+
+function HeroPanel(props){
+var {page_title,density_label,release_label}=props;
+return <div className={["flex flex-row justify-between items-center bg-black border border-1 border-rose-900 rounded-xl p-6"].filter(Boolean).join(' ')}><div className={["flex flex-col gap-2"].filter(Boolean).join(' ')}><p className={["text-slate-300 text-[12px] font-semibold"].filter(Boolean).join(' ')}>{"Framework + products + resources"}</p><p className={["text-white text-[24px] font-bold"].filter(Boolean).join(' ')}>{`Page: ${page_title}`}</p><p className={["text-slate-400 text-[13px]"].filter(Boolean).join(' ')}>{`Density: ${density_label} | Release rail: ${release_label}`}</p></div><div className={["flex flex-row gap-2"].filter(Boolean).join(' ')}><Pill label={"Deploy on Cloud"} tone={"rose-600"}></Pill><Pill label={"View Docs"} tone={"slate-700"}></Pill><Pill label={"Ship Fast"} tone={"emerald-600"}></Pill></div></div>
+}
+
+function PlaybookSection(props){
+var {title,subtitle}=props;
+return <div className={["flex flex-col gap-2 bg-black border border-1 border-slate-800 rounded-xl p-5"].filter(Boolean).join(' ')}><p className={["text-white text-[24px] font-bold"].filter(Boolean).join(' ')}>{(()=>{
+return title;
+})()}</p><p className={["text-slate-300 text-[14px]"].filter(Boolean).join(' ')}>{(()=>{
+return subtitle;
+})()}</p></div>
+}
+
+function PlaybookBlock(props){
+var {title,summary,action_1,action_2,action_3,risk_note,expected_outcome,accent}=props;
+return <div className={["flex flex-col gap-3 bg-slate-900 border border-1 border-slate-700 rounded-xl p-5 w-[640px] hover:bg-slate-800"].filter(Boolean).join(' ')}><div className={["flex flex-row justify-between items-center"].filter(Boolean).join(' ')}><p className={["text-white text-[19px] font-semibold"].filter(Boolean).join(' ')}>{(()=>{
+return title;
+})()}</p><Pill label={"Playbook"} tone={(()=>{
+return accent;
+})()}></Pill></div><p className={["text-slate-300 text-[14px]"].filter(Boolean).join(' ')}>{(()=>{
+return summary;
+})()}</p><div className={["flex flex-col gap-2"].filter(Boolean).join(' ')}><div className={["flex flex-row gap-2 items-center"].filter(Boolean).join(' ')}><span className={["text-emerald-500 text-[12px]"].filter(Boolean).join(' ')}>{ig("check")}</span><p className={["text-slate-200 text-[13px]"].filter(Boolean).join(' ')}>{(()=>{
+return action_1;
+})()}</p></div><div className={["flex flex-row gap-2 items-center"].filter(Boolean).join(' ')}><span className={["text-emerald-500 text-[12px]"].filter(Boolean).join(' ')}>{ig("check")}</span><p className={["text-slate-200 text-[13px]"].filter(Boolean).join(' ')}>{(()=>{
+return action_2;
+})()}</p></div><div className={["flex flex-row gap-2 items-center"].filter(Boolean).join(' ')}><span className={["text-emerald-500 text-[12px]"].filter(Boolean).join(' ')}>{ig("check")}</span><p className={["text-slate-200 text-[13px]"].filter(Boolean).join(' ')}>{(()=>{
+return action_3;
+})()}</p></div></div><hr className={["border border-1 border-slate-800"].filter(Boolean).join(' ')}></hr><p className={["text-rose-300 text-[13px]"].filter(Boolean).join(' ')}>{`Risk / anti-pattern: ${risk_note}`}</p><p className={["text-emerald-300 text-[13px] font-semibold"].filter(Boolean).join(' ')}>{`Expected outcome: ${expected_outcome}`}</p></div>
+}
+
+function PlaybookCatalog(props){
+var {page}=props;
+return <div className={["flex flex-col gap-5"].filter(Boolean).join(' ')}>{((page===0)?(()=>{
+return <React.Fragment><PlaybookSection subtitle={"Core product foundation blocks for architecture, routing, state, and design discipline."}></PlaybookSection><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><PlaybookBlock summary={"Define stable boundaries so teams can iterate quickly without leaking implementation detail across modules."} action_1={"Draw explicit module ownership boundaries for every feature area."} action_2={"Define one-way dependency rules between UI, state, and service layers."} action_3={"Require architecture notes in pull requests for cross-module changes."} risk_note={"Allowing ad hoc imports across modules creates hidden coupling and brittle releases."} expected_outcome={"Feature teams ship independently with fewer integration regressions."} accent={"rose-600"}></PlaybookBlock><PlaybookBlock summary={"Treat routes and data entry points as product contracts so navigation and data loading remain predictable."} action_1={"Define route ownership and lifecycle behavior for every major page."} action_2={"Keep loader and fetch contracts typed and versioned."} action_3={"Design loading, empty, and error states before adding happy-path polish."} risk_note={"Shipping route logic without fallback states causes inconsistent user journeys."} expected_outcome={"Navigation and data behavior stay consistent as the app grows."} accent={"amber-600"}></PlaybookBlock></div><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><PlaybookBlock summary={"Model state transitions deliberately so UI behavior is deterministic, testable, and easier to reason about."} action_1={"Name all important states and transitions in the implementation notes."} action_2={"Prefer computed values over duplicated mutable flags."} action_3={"Constrain writes to explicit transition handlers."} risk_note={"Scattered state writes create race conditions and unpredictable UI behavior."} expected_outcome={"Debugging time drops and feature confidence improves."} accent={"emerald-600"}></PlaybookBlock><PlaybookBlock summary={"Align docs and product UI through constrained tokens and reusable component patterns."} action_1={"Use semantic color and spacing tokens instead of one-off utilities."} action_2={"Keep type scale and visual rhythm consistent across all sections."} action_3={"Codify variant behavior in reusable components."} risk_note={"Visual drift from one-off styles erodes product trust and maintainability."} expected_outcome={"The site feels cohesive and scales without redesign churn."} accent={"indigo-600"}></PlaybookBlock></div></React.Fragment>;
+})():((page===1)?(()=>{
+return <React.Fragment><PlaybookSection subtitle={"Authoring-quality blocks focused on component contracts, forms, testing, and accessibility."}></PlaybookSection><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><PlaybookBlock summary={"Define component interfaces as stable public contracts with clear intent and safe defaults."} action_1={"Declare required and optional props with explicit naming conventions."} action_2={"Document behavior for boundary values and invalid input."} action_3={"Keep composition patterns consistent across related components."} risk_note={"Ambiguous component contracts create misuse and hidden coupling in consumer code."} expected_outcome={"Components become easier to adopt and safer to evolve."} accent={"cyan-600"}></PlaybookBlock><PlaybookBlock summary={"Build form interactions that communicate constraints early and recover gracefully from errors."} action_1={"Validate on meaningful boundaries with clear, actionable errors."} action_2={"Represent pending and success states explicitly in controls."} action_3={"Prevent duplicate submissions with deterministic submit guards."} risk_note={"Late or vague validation feedback increases abandonment and support load."} expected_outcome={"Forms feel reliable and conversion improves."} accent={"rose-600"}></PlaybookBlock></div><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><PlaybookBlock summary={"Translate quality expectations into automated checks that run every release cycle."} action_1={"Protect high-risk journeys with deterministic integration tests."} action_2={"Run check, test, and preview as required release gates."} action_3={"Track recurring failures and convert them into permanent tests."} risk_note={"Manual QA-only processes allow regressions to reappear repeatedly."} expected_outcome={"Release confidence increases while regressions decrease."} accent={"emerald-600"}></PlaybookBlock><PlaybookBlock summary={"Design for clarity, contrast, and interaction predictability so all users can complete core workflows."} action_1={"Maintain legible contrast and scalable typography."} action_2={"Ensure controls expose clear active, hover, and disabled states."} action_3={"Keep structure navigable with assistive technologies in mind."} risk_note={"Accessibility treated as a final pass leads to avoidable rework and exclusions."} expected_outcome={"Core user journeys become more usable for everyone."} accent={"violet-600"}></PlaybookBlock></div></React.Fragment>;
+})():((page===2)?(()=>{
+return <React.Fragment><PlaybookSection subtitle={"Strategic blocks for packaging clarity, value communication, and billing reliability."}></PlaybookSection><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><PlaybookBlock summary={"Structure plans around real product maturity so users can self-select with confidence."} action_1={"Map every plan to clear capability boundaries."} action_2={"Expose upgrade triggers tied to user growth milestones."} action_3={"Keep annual/monthly value math visible and simple."} risk_note={"Feature overlap between plans confuses buyers and delays decisions."} expected_outcome={"Users understand fit faster and choose plans with less friction."} accent={"amber-600"}></PlaybookBlock><PlaybookBlock summary={"Present pricing in terms of outcomes and workflow speed, not just line-item features."} action_1={"Pair each price point with concrete delivery advantages."} action_2={"Highlight operational savings with concise proof points."} action_3={"Reinforce trust via transparent assumptions and constraints."} risk_note={"Price-heavy messaging without value context pushes users to defer."} expected_outcome={"Pricing pages convert better and reduce qualification calls."} accent={"rose-600"}></PlaybookBlock></div><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><PlaybookBlock summary={"Design billing controls that are explicit, reversible, and operationally safe."} action_1={"Make billing mode, renewal timing, and impacts always visible."} action_2={"Provide predictable change confirmation and rollback guidance."} action_3={"Capture billing events for support and audit follow-up."} risk_note={"Hidden billing state changes create trust issues and support escalations."} expected_outcome={"Billing operations become predictable for users and internal teams."} accent={"emerald-600"}></PlaybookBlock></div></React.Fragment>;
+})():(()=>{
+return <React.Fragment><PlaybookSection subtitle={"Operational blocks for onboarding quality, support response, and team collaboration."}></PlaybookSection><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><PlaybookBlock summary={"Turn onboarding from ad hoc support into a clear, staged delivery process."} action_1={"Define onboarding phases with owners and response windows."} action_2={"Collect environment constraints before architecture recommendations."} action_3={"Close each phase with explicit next actions and accountability."} risk_note={"Unstructured onboarding creates misalignment and delayed implementation."} expected_outcome={"New teams become productive faster with fewer rework loops."} accent={"cyan-600"}></PlaybookBlock><PlaybookBlock summary={"Expose support pathways that make issue triage fast and coordination reliable."} action_1={"Standardize incident intake fields for reproducibility."} action_2={"Define escalation thresholds and ownership handoffs."} action_3={"Track resolution notes and prevention actions for future cycles."} risk_note={"Inconsistent incident intake leads to slow diagnosis and repeated outages."} expected_outcome={"Support response becomes faster and more predictable."} accent={"rose-600"}></PlaybookBlock></div><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><PlaybookBlock summary={"Reduce execution friction by making collaboration artifacts explicit and reusable."} action_1={"Require concise PR intent, risk, and verification sections."} action_2={"Keep ownership maps current for feature and platform domains."} action_3={"Document handoff summaries for asynchronous continuity."} risk_note={"Missing handoff context causes duplicated work and review bottlenecks."} expected_outcome={"Team throughput increases with clearer coordination."} accent={"indigo-600"}></PlaybookBlock></div></React.Fragment>;
+})())))}</div>
+}
+
+function MainApp(props){
+var[page,setPage]=React.useState(0);
+var[docs_tab,setDocs_tab]=React.useState(0);
+var[annual,setAnnual]=React.useState(false);
+var[testimonial_index,setTestimonial_index]=React.useState(0);
+var[faq_open,setFaq_open]=React.useState(0);
+var[counter,setCounter]=React.useState(0);
+var[density,setDensity]=React.useState(0);
+var[release_track,setRelease_track]=React.useState(0);
+var[show_focus,setShow_focus]=React.useState(true);
+var[cta_interest,setCta_interest]=React.useState(0);
+var[cta_submitted,setCta_submitted]=React.useState(false);
+var[quick_links,setQuick_links]=React.useState(["Install","Syntax","Components","Hooks","CLI","Testing","Deploy","Quality"]);
+var page_title=((page===0)?(()=>{
+return "Home";
+})():((page===1)?(()=>{
+return "Docs";
+})():((page===2)?(()=>{
+return "Pricing";
+})():(()=>{
+return "Contact";
+})())));
+var hero_title=((page===0)?(()=>{
+return "The clean stack for Tergel+ builders";
+})():((page===1)?(()=>{
+return "Framework docs with shipping-ready patterns";
+})():((page===2)?(()=>{
+return "Transparent pricing for product teams";
+})():(()=>{
+return "Build, deploy, and monitor with one partner";
+})())));
+var density_label=((density===0)?(()=>{
+return "Cozy";
+})():((density===1)?(()=>{
+return "Balanced";
+})():(()=>{
+return "Compact";
+})()));
+var release_label=((release_track===0)?(()=>{
+return "Core";
+})():((release_track===1)?(()=>{
+return "Docs";
+})():((release_track===2)?(()=>{
+return "Runtime";
+})():(()=>{
+return "Ecosystem";
+})())));
+var active_quote=((testimonial_index===0)?(()=>{
+return "Tergel+ removed a week of frontend glue code from our launch plan.";
+})():((testimonial_index===1)?(()=>{
+return "Our docs and app UI finally share one language and one rhythm.";
+})():(()=>{
+return "The compiler checks made onboarding safer for every new engineer.";
+})()));
+var active_author=((testimonial_index===0)?(()=>{
+return "Maya Chen";
+})():((testimonial_index===1)?(()=>{
+return "Arjun Patel";
+})():(()=>{
+return "Sofia Alvarez";
+})()));
+var active_role=((testimonial_index===0)?(()=>{
+return "Staff Frontend Engineer";
+})():((testimonial_index===1)?(()=>{
+return "DX Lead";
+})():(()=>{
+return "Engineering Manager";
+})()));
+var release_summary=((release_track===0)?(()=>{
+return "Core track prioritizes parser stability, semantic checks, and predictable migration.";
+})():((release_track===1)?(()=>{
+return "Docs track prioritizes clearer examples, checklists, and onboarding speed.";
+})():((release_track===2)?(()=>{
+return "Runtime track prioritizes preview performance and component rendering fidelity.";
+})():(()=>{
+return "Ecosystem track prioritizes CLI polish, plugins, and team collaboration workflows.";
+})())));
+return <div className={["w-[1440px] h-[14500px]"].filter(Boolean).join(' ')} data-title={"Tergel+ Framework"}><div className={["flex flex-col bg-slate-950"].filter(Boolean).join(' ')}><div className={["flex flex-row justify-between items-center px-8 py-4 bg-black border-slate-800"].filter(Boolean).join(' ')}><div className={["flex flex-col gap-1"].filter(Boolean).join(' ')}><div className={["flex flex-row gap-2 items-center"].filter(Boolean).join(' ')}><span className={["text-rose-500 text-[18px]"].filter(Boolean).join(' ')}>{ig("sparkles")}</span><p className={["text-white text-[24px] font-bold"].filter(Boolean).join(' ')}>{"TERGEL+"}</p></div><p className={["text-slate-400 text-[12px]"].filter(Boolean).join(' ')}>{"Framework, products, resources, events."}</p></div><div className={["flex flex-row gap-2"].filter(Boolean).join(' ')}><button className={["hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2",((((page===0)?"rose-600":"slate-900"))?`bg-${((page===0)?"rose-600":"slate-900")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setPage(0);
+}}><p className={["text-white text-[13px] font-medium"].filter(Boolean).join(' ')}>{"Home"}</p></button><button className={["hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2",((((page===1)?"rose-600":"slate-900"))?`bg-${((page===1)?"rose-600":"slate-900")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setPage(1);
+}}><p className={["text-white text-[13px] font-medium"].filter(Boolean).join(' ')}>{"Docs"}</p></button><button className={["hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2",((((page===2)?"rose-600":"slate-900"))?`bg-${((page===2)?"rose-600":"slate-900")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setPage(2);
+}}><p className={["text-white text-[13px] font-medium"].filter(Boolean).join(' ')}>{"Pricing"}</p></button><button className={["hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2",((((page===3)?"rose-600":"slate-900"))?`bg-${((page===3)?"rose-600":"slate-900")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setPage(3);
+}}><p className={["text-white text-[13px] font-medium"].filter(Boolean).join(' ')}>{"Contact"}</p></button></div></div><div className={["flex flex-row justify-between items-center px-8 py-3 bg-slate-950 border-slate-800"].filter(Boolean).join(' ')}><div className={["flex flex-row gap-2"].filter(Boolean).join(' ')}><Pill label={"Framework"} tone={"slate-700"}></Pill><Pill label={"Products"} tone={"slate-700"}></Pill><Pill label={"Resources"} tone={"slate-700"}></Pill><Pill label={"Events"} tone={"slate-700"}></Pill></div><button className={["bg-rose-600 hover:bg-rose-500 rounded-md px-3 py-2"].filter(Boolean).join(' ')}><p className={["text-white text-[13px] font-semibold"].filter(Boolean).join(' ')}>{"View Docs"}</p></button></div><div className={["flex flex-col gap-8 px-8 py-8"].filter(Boolean).join(' ')}><SectionTitle subtitle={"Batteries-included architecture so teams can ship web apps with confidence and speed."}></SectionTitle><HeroPanel page_title={page_title} density_label={density_label} release_label={release_label}></HeroPanel><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><MetricCard value={"Stable"} note={"Typed checks + utility validation"} accent={"rose-500"}></MetricCard><MetricCard value={"Single File"} note={"1900+ lines in main.trgl"} accent={"amber-500"}></MetricCard><MetricCard value={"React"} note={"Fast iteration for docs and UI"} accent={"emerald-500"}></MetricCard><MetricCard value={release_label} note={"Cross-surface quality priorities"} accent={"rose-600"}></MetricCard></div><div className={["flex flex-col gap-3 bg-slate-900 border border-1 border-slate-700 rounded-xl p-5"].filter(Boolean).join(' ')}><div className={["flex flex-row gap-2"].filter(Boolean).join(' ')}><button className={["hover:bg-slate-700 border border-1 border-slate-600 rounded-md px-3 py-2",((((density===0)?"rose-600":"slate-800"))?`bg-${((density===0)?"rose-600":"slate-800")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setDensity(0);
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{"Cozy"}</p></button><button className={["hover:bg-slate-700 border border-1 border-slate-600 rounded-md px-3 py-2",((((density===1)?"rose-600":"slate-800"))?`bg-${((density===1)?"rose-600":"slate-800")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setDensity(1);
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{"Balanced"}</p></button><button className={["hover:bg-slate-700 border border-1 border-slate-600 rounded-md px-3 py-2",((((density===2)?"rose-600":"slate-800"))?`bg-${((density===2)?"rose-600":"slate-800")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setDensity(2);
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{"Compact"}</p></button><button className={["bg-rose-600 hover:bg-rose-500 rounded-md px-3 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+return ((release_track<3)?(()=>{
+setRelease_track(p=>p+(1));
+})():(()=>{
+setRelease_track(0);
+})());
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{"Cycle Release Rail"}</p></button><button className={["hover:bg-slate-600 rounded-md px-3 py-2",(((show_focus?"emerald-600":"slate-700"))?`bg-${(show_focus?"emerald-600":"slate-700")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setShow_focus((!show_focus));
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{(show_focus?(()=>{
+return "Focus Cards On";
+})():(()=>{
+return "Focus Cards Off";
+})())}</p></button></div><div className={["flex flex-row gap-3 items-center"].filter(Boolean).join(' ')}><button className={["bg-slate-800 hover:bg-slate-700 border border-1 border-slate-600 rounded-md px-4 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+setCounter(p=>p-(1));
+}}><p className={["text-slate-100 text-[15px] font-bold"].filter(Boolean).join(' ')}>{"-"}</p></button><p className={["text-slate-100 text-[16px] font-semibold"].filter(Boolean).join(' ')}>{`Interactive counter: ${counter}`}</p><button className={["bg-slate-800 hover:bg-slate-700 border border-1 border-slate-600 rounded-md px-4 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+setCounter(p=>p+(1));
+}}><p className={["text-slate-100 text-[15px] font-bold"].filter(Boolean).join(' ')}>{"+"}</p></button><button className={["bg-rose-600 hover:bg-rose-500 rounded-md px-4 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+setCounter(0);
+}}><p className={["text-white text-[13px] font-medium"].filter(Boolean).join(' ')}>{"Reset"}</p></button><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{(()=>{
+return release_summary;
+})()}</p></div></div>{((page===0)?(()=>{
+return <div className={["flex flex-col gap-7"].filter(Boolean).join(' ')}>{(show_focus?(()=>{
+return <div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><MetricCard value={"Explicit"} note={"Every section keeps contracts readable and deliberate."} accent={"blue-600"}></MetricCard><MetricCard value={"Editorial"} note={"Docs and marketing share one coherent storytelling rhythm."} accent={"indigo-600"}></MetricCard><MetricCard value={"Predictable"} note={"Release rails make quality intent visible per page."} accent={"emerald-600"}></MetricCard></div>;
+})():null)}<div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><FeatureCard description={"Declare component parameters explicitly and keep contracts readable."} icon_name={"code"} accent={"blue-600"}></FeatureCard><FeatureCard description={"Keep style intent close to layout while preserving consistency across docs and app surfaces."} icon_name={"sparkles"} accent={"emerald-600"}></FeatureCard><FeatureCard description={"Compile to React preview for rapid design loops and production-level interaction rehearsals."} icon_name={"play"} accent={"indigo-600"}></FeatureCard></div><div className={["flex flex-row gap-2"].filter(Boolean).join(' ')}><Pill label={"Dark Premium Theme"} tone={"rose-600"}></Pill><Pill label={"Ecosystem Layout"} tone={"slate-700"}></Pill><Pill label={"Typed Flows"} tone={"emerald-600"}></Pill></div><PlaybookCatalog page={setPage}></PlaybookCatalog></div>;
+})():((page===1)?(()=>{
+return <div className={["flex flex-col gap-7"].filter(Boolean).join(' ')}><div className={["flex flex-row gap-2"].filter(Boolean).join(' ')}><button className={["hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2",((((docs_tab===0)?"rose-600":"slate-900"))?`bg-${((docs_tab===0)?"rose-600":"slate-900")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setDocs_tab(0);
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{"Getting Started"}</p></button><button className={["hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2",((((docs_tab===1)?"rose-600":"slate-900"))?`bg-${((docs_tab===1)?"rose-600":"slate-900")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setDocs_tab(1);
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{"Components"}</p></button><button className={["hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2",((((docs_tab===2)?"rose-600":"slate-900"))?`bg-${((docs_tab===2)?"rose-600":"slate-900")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setDocs_tab(2);
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{"Workflow"}</p></button></div><div className={["flex flex-row gap-3 bg-slate-900 border border-1 border-slate-700 rounded-lg p-5"].filter(Boolean).join(' ')}><FeatureCard description={"Start with install and syntax, then move to components and workflow gates."} icon_name={"map"} accent={"rose-600"}></FeatureCard><FeatureCard description={"Adopt checklists that make PR review objective and faster for new contributors."} icon_name={"shield"} accent={"amber-600"}></FeatureCard><FeatureCard description={"Run check, test, preview, and smoke checks with a clear ownership policy."} icon_name={"rocket"} accent={"emerald-600"}></FeatureCard></div><div className={["flex flex-col gap-2 bg-slate-900 border border-1 border-slate-700 rounded-lg p-5"].filter(Boolean).join(' ')}>{((docs_tab===0)?(()=>{
+return <React.Fragment><DocLine detail={"Use npm to install and run check/preview commands."}></DocLine><DocLine detail={"Start from templates and keep one clear entrypoint."}></DocLine><DocLine detail={"Use preview to validate structure and utility choices quickly."}></DocLine></React.Fragment>;
+})():((docs_tab===1)?(()=>{
+return <React.Fragment><DocLine detail={"Use typed props for every reusable component."}></DocLine><DocLine detail={"Model interactions with explicit state transitions."}></DocLine><DocLine detail={"Assemble large pages from predictable visual units."}></DocLine></React.Fragment>;
+})():(()=>{
+return <React.Fragment><DocLine detail={"Run compiler checks as a baseline quality gate."}></DocLine><DocLine detail={"Keep parser and semantic regressions covered."}></DocLine><DocLine detail={"Smoke key journeys before shipping changes."}></DocLine></React.Fragment>;
+})()))}</div><div className={["flex flex-row gap-2"].filter(Boolean).join(' ')}>{(()=>{for(const link of quick_links){
+return <Pill label={link} tone={"slate-700"}></Pill>;
+};return null})()}</div><PlaybookCatalog page={setPage}></PlaybookCatalog></div>;
+})():((page===2)?(()=>{
+return <div className={["flex flex-col gap-7"].filter(Boolean).join(' ')}><div className={["flex flex-row justify-between items-center bg-slate-900 border border-1 border-slate-700 rounded-lg p-5"].filter(Boolean).join(' ')}><p className={["text-white text-[18px] font-semibold"].filter(Boolean).join(' ')}>{"Billing"}</p><button className={["hover:bg-rose-500 rounded-full px-4 py-2",(((annual?"emerald-600":"rose-600"))?`bg-${(annual?"emerald-600":"rose-600")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setAnnual((!annual));
+}}><p className={["text-white text-[13px] font-medium"].filter(Boolean).join(' ')}>{(annual?(()=>{
+return "Annual enabled";
+})():(()=>{
+return "Monthly enabled";
+})())}</p></button></div><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><MetricCard value={(annual?(()=>{
+return "Annual";
+})():(()=>{
+return "Monthly";
+})())} note={"Toggle at any time and compare operational planning impact."} accent={"blue-600"}></MetricCard><MetricCard value={(annual?(()=>{
+return "16%";
+})():(()=>{
+return "0%";
+})())} note={"Annual mode rewards teams with stable planning horizons."} accent={"emerald-600"}></MetricCard><MetricCard value={(annual?(()=>{
+return "Growth / Scale";
+})():(()=>{
+return "Starter";
+})())} note={"Use the fit signal as a baseline before custom negotiations."} accent={"indigo-600"}></MetricCard><MetricCard value={"Shared Slack"} note={"Architecture help and migration support included in paid tiers."} accent={"rose-600"}></MetricCard></div><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><PriceCard plan={"Starter"} price_m={"$19 / mo"} price_y={"$190 / yr"} annual={setAnnual} highlight={false}></PriceCard><PriceCard plan={"Growth"} price_m={"$59 / mo"} price_y={"$590 / yr"} annual={setAnnual} highlight={true}></PriceCard><PriceCard plan={"Scale"} price_m={"$129 / mo"} price_y={"$1290 / yr"} annual={setAnnual} highlight={false}></PriceCard></div><PlaybookCatalog page={setPage}></PlaybookCatalog></div>;
+})():(()=>{
+return <div className={["flex flex-col gap-7"].filter(Boolean).join(' ')}><div className={["flex flex-row gap-3"].filter(Boolean).join(' ')}><MetricCard value={"24h"} note={"Initial technical response during business days."} accent={"blue-600"}></MetricCard><MetricCard value={"30 min"} note={"Quick architecture review to align product and docs scope."} accent={"indigo-600"}></MetricCard><MetricCard value={"1 week"} note={"Guided setup for check/test/preview standards."} accent={"emerald-600"}></MetricCard><MetricCard value={"Tracked"} note={"Action items captured so teams can execute asynchronously."} accent={"rose-600"}></MetricCard></div><TestimonialCard quote={active_quote} author={active_author} role={active_role}></TestimonialCard><div className={["flex flex-row gap-2"].filter(Boolean).join(' ')}><button className={["bg-slate-900 hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+return ((testimonial_index>0)?(()=>{
+setTestimonial_index(p=>p-(1));
+})():null);
+}}><p className={["text-slate-100 text-[13px]"].filter(Boolean).join(' ')}>{"Prev"}</p></button><button className={["bg-slate-900 hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+return ((testimonial_index<2)?(()=>{
+setTestimonial_index(p=>p+(1));
+})():null);
+}}><p className={["text-slate-100 text-[13px]"].filter(Boolean).join(' ')}>{"Next"}</p></button></div><div className={["flex flex-col gap-3"].filter(Boolean).join(' ')}><button className={["bg-slate-900 hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+setFaq_open(((faq_open===1)?(()=>{
+return 0;
+})():(()=>{
+return 1;
+})()));
+}}><p className={["text-slate-100 text-[13px]"].filter(Boolean).join(' ')}>{"Toggle FAQ 1"}</p></button><FaqRow question={"Is Tergel+ production-ready?"} answer={"This compiler is stable for the supported syntax set and preview workflow."} open={(()=>{
+return (faq_open===1);
+})()}></FaqRow><button className={["bg-slate-900 hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+setFaq_open(((faq_open===2)?(()=>{
+return 0;
+})():(()=>{
+return 2;
+})()));
+}}><p className={["text-slate-100 text-[13px]"].filter(Boolean).join(' ')}>{"Toggle FAQ 2"}</p></button><FaqRow question={"Can I scale to large apps?"} answer={"Yes. Compose typed components and enforce check/test gates continuously."} open={(()=>{
+return (faq_open===2);
+})()}></FaqRow><button className={["bg-slate-900 hover:bg-slate-800 border border-1 border-slate-700 rounded-md px-3 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+setFaq_open(((faq_open===3)?(()=>{
+return 0;
+})():(()=>{
+return 3;
+})()));
+}}><p className={["text-slate-100 text-[13px]"].filter(Boolean).join(' ')}>{"Toggle FAQ 3"}</p></button><FaqRow question={"How do I keep no-error quality?"} answer={"Run check, test, and preview smoke checks before every release."} open={(()=>{
+return (faq_open===3);
+})()}></FaqRow></div><div className={["flex flex-col gap-3 bg-slate-900 border border-1 border-slate-700 rounded-lg p-5"].filter(Boolean).join(' ')}><p className={["text-white text-[20px] font-bold"].filter(Boolean).join(' ')}>{"Request onboarding"}</p><div className={["flex flex-row gap-2"].filter(Boolean).join(' ')}><button className={["hover:bg-slate-600 rounded-md px-3 py-2",((((cta_interest===0)?"rose-600":"slate-700"))?`bg-${((cta_interest===0)?"rose-600":"slate-700")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setCta_interest(0);
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{"Starter"}</p></button><button className={["hover:bg-slate-600 rounded-md px-3 py-2",((((cta_interest===1)?"rose-600":"slate-700"))?`bg-${((cta_interest===1)?"rose-600":"slate-700")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setCta_interest(1);
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{"Growth"}</p></button><button className={["hover:bg-slate-600 rounded-md px-3 py-2",((((cta_interest===2)?"rose-600":"slate-700"))?`bg-${((cta_interest===2)?"rose-600":"slate-700")}`:'')].filter(Boolean).join(' ')} onClick={()=>{
+setCta_interest(2);
+}}><p className={["text-white text-[13px]"].filter(Boolean).join(' ')}>{"Enterprise"}</p></button></div><button className={["bg-rose-600 hover:bg-rose-500 rounded-md px-4 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+setCta_submitted(true);
+}}><p className={["text-white text-[13px] font-medium"].filter(Boolean).join(' ')}>{"Send request"}</p></button><button className={["bg-slate-800 hover:bg-slate-700 border border-1 border-slate-600 rounded-md px-4 py-2"].filter(Boolean).join(' ')} onClick={()=>{
+setCta_submitted(false);
+}}><p className={["text-slate-100 text-[13px] font-medium"].filter(Boolean).join(' ')}>{"Clear"}</p></button><CtaState submitted={setCta_submitted} interest={setCta_interest}></CtaState></div><PlaybookCatalog page={setPage}></PlaybookCatalog></div>;
+})())))}<hr className={["border border-1 border-slate-800"].filter(Boolean).join(' ')}></hr><div className={["flex flex-row justify-between items-center py-4"].filter(Boolean).join(' ')}><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Tergel+ Framework Experience"}</p><div className={["flex flex-row gap-2"].filter(Boolean).join(' ')}><Pill label={"Compiler checked"} tone={"emerald-600"}></Pill><Pill label={"Preview ready"} tone={"rose-600"}></Pill><Pill label={"Single-file 1900+"} tone={"slate-700"}></Pill><Pill label={"Release rail visible"} tone={"amber-600"}></Pill></div></div><div className={["flex flex-row gap-4 bg-black border border-1 border-slate-800 rounded-xl p-6"].filter(Boolean).join(' ')}><div className={["flex flex-col gap-2 w-[300px]"].filter(Boolean).join(' ')}><p className={["text-white text-[15px] font-semibold"].filter(Boolean).join(' ')}>{"Products"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Cloud"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Nightwatch"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Forge"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Nova"}</p></div><div className={["flex flex-col gap-2 w-[300px]"].filter(Boolean).join(' ')}><p className={["text-white text-[15px] font-semibold"].filter(Boolean).join(' ')}>{"Packages"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Queue"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Realtime"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Testing"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Observability"}</p></div><div className={["flex flex-col gap-2 w-[300px]"].filter(Boolean).join(' ')}><p className={["text-white text-[15px] font-semibold"].filter(Boolean).join(' ')}>{"Resources"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Documentation"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Starter Kits"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Release Notes"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Community"}</p></div><div className={["flex flex-col gap-3 w-[300px]"].filter(Boolean).join(' ')}><p className={["text-white text-[15px] font-semibold"].filter(Boolean).join(' ')}>{"Ready to ship?"}</p><p className={["text-slate-300 text-[13px]"].filter(Boolean).join(' ')}>{"Build, deploy, and monitor from one integrated stack."}</p><button className={["bg-rose-600 hover:bg-rose-500 rounded-md px-4 py-2"].filter(Boolean).join(' ')}><p className={["text-white text-[13px] font-semibold"].filter(Boolean).join(' ')}>{"Deploy on Cloud"}</p></button></div></div></div></div></div>
+}
+
+function AppRoot(){return React.createElement(MainApp)}
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(AppRoot));
+    </script>
+  </body>
+</html>

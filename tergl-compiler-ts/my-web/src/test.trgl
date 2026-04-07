@@ -1,0 +1,36 @@
+use tergl::ui::{Window, Container, Text, Button};
+
+component TestApp() {
+    state string page = "home";
+
+    return Window<title: "Test", width: 800, height: 600, bg: white> {
+        Container<flex: col, bg: white, pad: 4, gap: 3> {
+            Button<on_click: { page = "docs"; }, bg: rose-600, rounded: md, pad_x: 4, pad_y: 2> {
+                Text<content: "Go to Docs", color: white>;
+            };
+
+            if page == "home" {
+                Container<flex: col, gap: 2> {
+                    Text<content: "Home Page", color: slate-900, font: 24, weight: bold>;
+                    Text<content: "Welcome!", color: slate-500>;
+                };
+            } else {
+                if page == "docs" {
+                    Container<flex: col, gap: 2> {
+                        Text<content: "Docs Page", color: slate-900, font: 24, weight: bold>;
+                        Text<content: "Documentation here.", color: slate-500>;
+                    };
+                } else {
+                    Container<flex: col, gap: 2> {
+                        Text<content: "Other Page", color: slate-900, font: 24, weight: bold>;
+                    };
+                };
+            };
+        };
+    };
+}
+
+int main() {
+    launch<TestApp>();
+    return 0;
+}

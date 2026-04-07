@@ -1,0 +1,11 @@
+use tergl::ui::{Window, Text};
+
+component Main() {
+    return Window<title: "Hello Tergel+", width: 800, height: 600> {
+        Text<content: "Hello, World!", font: 24, weight: bold, color: slate-100>;
+    };
+}
+
+fn main() {
+    launch<Main>();
+}

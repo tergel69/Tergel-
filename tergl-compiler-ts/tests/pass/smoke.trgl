@@ -1,0 +1,12 @@
+use tergl::ui::{Window, Text};
+
+component Main() {
+    return Window<title: "Smoke Test", width: 320, height: 200> {
+        Text<content: "Tests are running", color: slate-200, font: 14>;
+    };
+}
+
+int main() {
+    launch<Main>();
+    return 0;
+}

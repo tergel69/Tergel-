@@ -1,0 +1,26 @@
+[package]
+name = "tergl-compiler"
+version = "0.1.0"
+edition = "2021"
+description = "Compiler for the Tergel+ programming language"
+authors = ["Tergel+ Team"]
+
+[[bin]]
+name = "trglc"
+path = "src/cli/main.rs"
+
+[lib]
+name = "tergl_compiler"
+path = "src/lib.rs"
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+thiserror = "1.0"
+codespan-reporting = "0.11"
+string-interner = "0.17"
+indexmap = "2.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[dev-dependencies]
+pretty_assertions = "1.4"

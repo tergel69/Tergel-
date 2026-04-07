@@ -1,0 +1,66 @@
+use tergl::ui::{Window, Container, Text, Button, Divider};
+
+component GameApp() {
+    state int player_x = 24;
+    state int score = 0;
+    state int energy = 30;
+    state waves = [1, 2, 3, 4, 5];
+
+    computed string status = if score >= 50 {
+        "Boss unlocked"
+    } else if score >= 25 {
+        "Mid-game"
+    } else {
+        "Early game"
+    };
+
+    computed int wave_power = {
+        let mut total = 0;
+        for w in waves {
+            total += w;
+        };
+        total
+    };
+
+    return Window<title: "Tergel+ Arcade", width: 1000, height: 700> {
+        Container<flex: col, gap: 4, pad: 6, bg: slate-950> {
+            Text<content: "Player X: {player_x}", color: slate-100, font: 18>;
+            Text<content: "Score: {score} | Energy: {energy}", color: cyan-300, font: 14>;
+            Text<content: "Wave Power (array + for): {wave_power}", color: emerald-300, font: 14>;
+            Text<content: "Status: {status}", color: if score > 25 { yellow-400 } else { slate-300 }, font: 13, style: italic>;
+
+            Divider<border: 1, border_color: slate-700>;
+
+            Container<flex: row, gap: 3> {
+                Button<on_click: { player_x -= 2; if energy > 0 { energy -= 1; } }, bg: slate-700, hover: bg: slate-600, pad_x: 4, pad_y: 2, rounded: md> {
+                    Text<content: "Left", color: white, font: 14>;
+                };
+                Button<on_click: {
+                    let mut i = 0;
+                    while i < 3 {
+                        score += 2;
+                        player_x += 1;
+                        i += 1;
+                    };
+                }, bg: blue-600, hover: bg: blue-500, pad_x: 4, pad_y: 2, rounded: md> {
+                    Text<content: "Dash x3 (while)", color: white, font: 14>;
+                };
+                Button<on_click: {
+                    for power in waves {
+                        score += power;
+                    };
+                }, bg: emerald-600, hover: bg: emerald-500, pad_x: 4, pad_y: 2, rounded: md> {
+                    Text<content: "Run Waves (for)", color: white, font: 14>;
+                };
+                Button<on_click: { energy += 5; score = 0; player_x = 24; }, bg: rose-600, hover: bg: rose-500, pad_x: 4, pad_y: 2, rounded: md> {
+                    Text<content: "Reset", color: white, font: 14>;
+                };
+            };
+        };
+    };
+}
+
+int main() {
+    launch<GameApp>();
+    return 0;
+}
